@@ -1,0 +1,11 @@
+ticket,mark_order,clip,first_tick,last_tick,printing
+J1,odd,A,14,16,J-slot
+J1,odd,B,24,26,tail-slot
+J1,even,B,17,21,K-slot
+J1,even,A,24,26,tail-slot
+H2,odd,B,17,21,K-slot
+H2,odd,A,24,26,tail-slot
+H2,even,A,14,16,J-slot
+H2,even,B,24,26,tail-slot
+L,any,A,14,16,J-slot
+D,any,A+B,24,27,tail-slot
