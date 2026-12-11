@@ -8,4 +8,5 @@ H2,odd,A,24,26,tail-slot
 H2,even,A,14,16,J-slot
 H2,even,B,24,26,tail-slot
 L,any,A,14,16,J-slot
+D0,any,A+B,14,21,J-slot+K-slot
 D,any,A+B,24,27,tail-slot

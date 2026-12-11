@@ -1,9 +1,11 @@
 case,cycle,kind,ticket,local_label,sites,latest
 boundary,6,carry,J1,b1,A+B,24
 boundary,8,hold,H2,b2,A+B,27
+boundary,9,attempt-reserve,D0,b5,both-early,21
 boundary,10,attempt-issue,L,b3,A,16
 boundary,11,request,S,b4,stop-once,15
 boundary,14,resume-query,J1,b1,old,24
+boundary,16,witness,W16,even,controller,16
 boundary,16,request,D,b5,A+B,26
 boundary,17,attempt-transfer,K,b1,B,22
 boundary,21,repeat,K,b1,B,22
