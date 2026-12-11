@@ -14,4 +14,6 @@ boundary,17,attempt-transfer,K,b1,B,22
 boundary,21,repeat,K,b1,B,22
 boundary,24,print-take,K,b1,B,24
 boundary,25,recheck,D,b5,A+B,26
+boundary,26,retry,D,b5,A+B,26
+boundary,27,print-take,D,b5,A+B,27
 boundary,27,query,K,b1,B,27

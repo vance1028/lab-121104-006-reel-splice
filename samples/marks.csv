@@ -2,5 +2,5 @@ case,mark,epoch_a,epoch_b,a_first,a_last,b_first,b_last,form
 routine,M1,0,0,9,10,11,12,forward
 boundary,M1,0,0,6,8,8,9,forward
 boundary,M2,0,0,10,12,10,13,reverse
-boundary,M3,0,1,14,17,19,21,forward
+boundary,M3,0,1,24,25,19,21,marker-on-stopped-lead
 boundary,W23,0,1,23,23,23,24,clip-B

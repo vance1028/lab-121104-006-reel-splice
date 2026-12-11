@@ -1,0 +1,4 @@
+mode,ticket,anchor_piece,a_start,a_end,b_start,b_end,b_epoch,mark_usable_at,b_displacement_adjust_lo,b_displacement_adjust_hi,eligible_min_mm,eligible_max_mm
+both,D,lead-447,2,4,0,2,1,25,-1,1,3,5
+boundary,D,lead-447,2,4,0,2,1,26,0,0,3,5
+early,D,lead-447,2,5,0,2,1,26,0,0,3,5
