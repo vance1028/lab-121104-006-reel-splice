@@ -1,0 +1,5 @@
+mark,physical_piece,side,earliest_proof,epoch_b,receipt
+b1,lead-447,A,6,0,J1-preissued
+b1,lead-447,B,17,1,J1-K
+b5,lead-447,A,25,1,D
+b1,old-447,A,6,0,prior-other-spool
