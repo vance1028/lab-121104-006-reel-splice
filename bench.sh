@@ -13,5 +13,20 @@ case ${1:-} in
         test -s build/source.json
         echo '传感台架数字部件综合完成，无锁存器'
         ;;
-    *) echo '用法：sh bench.sh simulate routine|boundary，或 sh bench.sh synthesize-source' >&2; exit 2 ;;
+    simulate-arbiter)
+        iverilog -g2005 -Wall -s bench -o build/arbiter.vvp \
+            rtl/spool_arbiter.v fixture/source.v bench/arbiter_tb.v
+        vvp build/arbiter.vvp "+wave=build/arbiter.vcd"
+        test -s build/arbiter.vcd
+        ;;
+    synthesize-arbiter)
+        yosys -Q -q -p 'read_verilog rtl/spool_arbiter.v; hierarchy -check -top spool_arbiter; proc; select -assert-none t:$dlatch t:$adlatch; synth -top spool_arbiter; check -assert; write_json build/arbiter.json'
+        test -s build/arbiter.json
+        echo '仲裁器综合完成，无锁存器'
+        ;;
+    verify)
+        sh bench.sh simulate-arbiter
+        sh bench.sh synthesize-arbiter
+        ;;
+    *) echo '用法：sh bench.sh simulate routine|boundary，simulate-arbiter，synthesize-source，synthesize-arbiter 或 verify' >&2; exit 2 ;;
 esac
