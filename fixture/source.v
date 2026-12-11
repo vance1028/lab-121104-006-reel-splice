@@ -1,34 +1,23 @@
 `timescale 1ns/1ps
-module bench_source(input wire clk_a, clk_b, system_clk, cold, reset_b, move_a, move_b,
-    input wire reverse_a, reverse_b, input wire clip_cmd, printer_take,
-    input wire [1:0] new_holder, input wire [7:0] physical_mark,
-    output wire [5:0] gray_a, gray_b, output reg [2:0] generation_b,
-    output reg [1:0] holder, output reg print_valid, output reg [7:0] stored_mark);
+module bench_source(
+    input wire clk, input wire reset, input wire [6:0] drive,
+    input wire [23:0] data,
+    output wire [7:0] flags, output wire [15:0] reading
+);
+
     reg [5:0] a,b;
-    reg b_was_reset;
-    assign gray_a=a^(a>>1);
-    assign gray_b=b^(b>>1);
-    always @(posedge clk_a or posedge cold) begin
-        if(cold) a<=0;
-        else if(move_a) a<=reverse_a ? a-1'b1 : a+1'b1;
-    end
-    always @(posedge clk_b or posedge cold) begin
-        if(cold) begin b<=0; generation_b<=0; b_was_reset<=0; end
+    reg latch_side;
+    reg [2:0] epoch;
+    assign flags={epoch,latch_side,drive[3:0]};
+    assign reading={2'b0,b,2'b0,a};
+    always @(posedge clk) begin
+        if(reset) begin a<=0; b<=0; latch_side<=0; epoch<=0; end
         else begin
-            b_was_reset<=reset_b;
-            if(reset_b) begin
-                b<=0;
-                if(!b_was_reset) generation_b<=generation_b+1'b1;
-            end else if(move_b) b<=reverse_b ? b-1'b1 : b+1'b1;
+            if(drive[0]) a<=drive[2] ? a-1'b1 : a+1'b1;
+            if(drive[1]) b<=drive[2] ? b-1'b1 : b+1'b1;
+            if(drive[3]) latch_side<=data[0];
+            if(drive[4]) begin b<=0; epoch<=epoch+1'b1; end
         end
     end
-    always @(posedge system_clk) begin
-        if(cold) begin holder<=0; print_valid<=0; stored_mark<=0; end
-        else begin
-            if(printer_take) print_valid<=0;
-            if(clip_cmd && (!print_valid || printer_take)) begin
-                holder<=new_holder; stored_mark<=physical_mark; print_valid<=1;
-            end
-        end
-    end
+
 endmodule

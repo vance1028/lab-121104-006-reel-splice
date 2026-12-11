@@ -3,7 +3,7 @@ set -eu
 mkdir -p build
 case ${1:-} in
     simulate)
-        case ${2:-} in routine|boundary|tail-reset|positive|long-first) ;; *) exit 2 ;; esac
+        case ${2:-} in routine|boundary|tail-reset|positive|long-first|early|low-retained) ;; *) exit 2 ;; esac
         iverilog -g2005 -Wall -s bench -o build/source.vvp fixture/source.v fixture/bench.v
         vvp build/source.vvp "+vectors=samples/$2.txt" "+wave=build/$2.vcd"
         test -s "build/$2.vcd"

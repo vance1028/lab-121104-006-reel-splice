@@ -1,0 +1,8 @@
+case,cycle,role,kind,id,spool
+boundary,1,shift,retain,J1,AorB
+boundary,3,press,request,L3,A
+boundary,5,reader,reset,G5,B
+boundary,6,shift,request,D6,A+B
+boundary,7,clip,transfer,K7,B
+boundary,8,press,retry,L3,A
+boundary,10,clip,transfer,K10,A
