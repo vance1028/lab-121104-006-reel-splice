@@ -1,0 +1,7 @@
+mode,cycle,action,ticket,mechanical_window
+boundary,11,lock-and-inspect,S,14-16
+boundary,15,print-unchanged,H2,J-slot
+boundary,25,cut-at-paired-position,D,tail-slot
+early,11,continue-and-shorten,L,14-16
+early,15,print-short,L,J-slot
+early,25,print-unchanged,H2,tail-slot

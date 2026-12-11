@@ -13,7 +13,7 @@ module bench;
     reg [1023:0] vectors,wave;
     integer fd,status,cycle;
     bench_source source(aclk,bclk,sys,cold,row[23],row[22],row[21],row[20],row[19],
-                        row[18],row[17],row[16:15],row[7:0],a,b,gen,clip,print_valid,mark);
+                        row[18],row[17],row[14],row[16:15],row[7:0],a,b,gen,clip,print_valid,mark);
     initial begin
         if (!$value$plusargs("vectors=%s", vectors) || !$value$plusargs("wave=%s",wave)) $finish_and_return(2);
         fd=$fopen(vectors,"r");

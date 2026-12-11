@@ -1,6 +1,6 @@
 `timescale 1ns/1ps
 module bench_source(input wire clk_a, clk_b, system_clk, cold, reset_b, move_a, move_b,
-    input wire reverse_a, reverse_b, input wire clip_cmd, printer_take,
+    input wire reverse_a, reverse_b, input wire clip_cmd, printer_take, print_only,
     input wire [1:0] new_holder, input wire [7:0] physical_mark,
     output wire [5:0] gray_a, gray_b, output reg [2:0] generation_b,
     output reg [1:0] holder, output reg print_valid, output reg [7:0] stored_mark);
@@ -28,6 +28,8 @@ module bench_source(input wire clk_a, clk_b, system_clk, cold, reset_b, move_a, 
             if(printer_take) print_valid<=0;
             if(clip_cmd && (!print_valid || printer_take)) begin
                 holder<=new_holder; stored_mark<=physical_mark; print_valid<=1;
+            end else if(print_only && (!print_valid || printer_take)) begin
+                stored_mark<=physical_mark; print_valid<=1;
             end
         end
     end
